@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06060a">
+  <title>CyberShield — Online Cyber Safety Awareness</title>
+  <meta name="description" content="Interactive cyber safety awareness for students: spot phishing, check links, build strong passwords and take a quiz.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4 2.5 18a2 2 0 0 0 1.700 3h15.600a2 2 0 0 0 1.700-3L13.700 4a2 2 0 0 0-3.400 0zM12 9v4M12 17h.01"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol><symbol id="i-data" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.700 3.600 3 8 3s8-1.300 8-3V5M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="5"/><path d="m11.500 11.500 9-9M16 7l3 3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18-3-3-3-15 0-18"/></symbol></svg>
+<a class="skip btn" href="#main">Skip to content</a>
+<div class="progress-line" id="scroll-line" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="brand" aria-label="CyberShield home"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+<defs><linearGradient id="lg-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8b93a3"/></linearGradient><linearGradient id="lg-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#8f1018"/></linearGradient></defs>
+<path d="M31 5 9 13v19c0 14 9 23 22 28z" fill="url(#lg-a)"/><path d="m33 5 22 8v19c0 14-9 23-22 28z" fill="url(#lg-b)"/>
+<path d="M32 20a8 8 0 0 0-4.200 14.800L25.500 45h13l-2.300-10.200A8 8 0 0 0 32 20z" fill="#0b0b10"/></svg><span>Cyber<b>Shield</b></span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Main"><a class="pill-link" href="#threats">Threats</a><a class="pill-link" href="#scanner">Scanner</a><a class="pill-link" href="#inspector">Spot the scam</a><a class="pill-link" href="#password">Passwords</a><a class="pill-link" href="#checklist">Checklist</a><a class="btn btn-red btn-sm" href="#quiz">Take the quiz <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></nav>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section id="home" class="wrap hero">
+    <div class="hero-copy">
+      <h1><span>Stay safe online.</span> <span>Outsmart the threat.</span></h1>
+      <p class="lead">Learn to recognise phishing, check suspicious messages and links, create strong passwords and test your cyber awareness, all in one place.</p>
+      <div class="actions">
+        <a href="#quiz" class="btn btn-red"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg> Start the quiz</a>
+        <a href="#scanner" class="btn"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> Check a message</a>
+      </div>
+      <dl class="stats">
+        <div><dt>Threat guides</dt><dd>4</dd></div>
+        <div><dt>Tools run on your device</dt><dd>100%</dd></div>
+        <div><dt>Quiz questions</dt><dd>5</dd></div>
+      </dl>
+    </div>
+
+    <div class="mirror" aria-label="Example of a scam message">
+      <div class="mirror-top"><span class="orb"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><div><strong>SMS from +91-98XXX-11209</strong><small>Example scam message</small></div></div>
+      <p class="sms"><mark data-n="1">URGENT:</mark> Your electricity will be cut <mark data-n="1">tonight at 9:30 PM</mark>. Pay now: <mark data-n="2">http://pay-ebill-update.xyz</mark></p>
+      <ul class="flags">
+        <li><i>1</i>Rushes you so you don’t stop to think</li>
+        <li><i>2</i>Unofficial address, and not secure (http)</li>
+      </ul>
+      <a href="#inspector" class="btn btn-block">Practise spotting scams <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section id="threats" class="wrap section">
+    <header class="head center reveal"><h2>Common cyber threats</h2><p>Know how everyday attacks work before you click, reply or pay.</p></header>
+    <div class="grid reveal"><article class="card threat"><span class="orb"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg></span><h3>Phishing</h3><p>Fake emails, SMS or WhatsApp messages pretending to be banks, colleges or delivery services to steal logins and OTPs.</p><p class="tip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Check the sender’s exact address before you tap.</span></p></article><article class="card threat"><span class="orb"><svg class="i" aria-hidden="true"><use href="#i-alert"/></svg></span><h3>Online scams</h3><p>Fake lottery prizes, job offers and urgent UPI payment requests designed to pressure you into sending money fast.</p><p class="tip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Never pay a fee to receive a prize or a job.</span></p></article><article class="card threat"><span class="orb"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Password attacks</h3><p>Attackers use automated tools or leaked breach lists to crack weak, short or reused passwords across many accounts.</p><p class="tip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Use a different long password for every account.</span></p></article><article class="card threat"><span class="orb"><svg class="i" aria-hidden="true"><use href="#i-data"/></svg></span><h3>Data theft</h3><p>Personal details quietly exposed through unsecured public Wi-Fi, shady browser extensions or fake sign-up forms.</p><p class="tip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Share only what a form truly needs.</span></p></article></div>
+  </section>
+
+  <section id="scanner" class="wrap section narrow">
+    <header class="head center reveal"><h2>Link and message scanner</h2><p>Paste a suspicious SMS, email line or link. It is checked on your device and never uploaded.</p></header>
+    <div class="card reveal">
+      <label class="sr" for="scan-input">Message or link to check</label>
+      <textarea id="scan-input" rows="4" placeholder="Paste a message or link here…"></textarea>
+      <div class="chips"><span>Try an example:</span>
+        <button type="button" class="btn btn-sm" data-sample="URGENT! Your account is blocked. Verify your KYC at http://bank-verify-login.xyz">Bank alert</button>
+        <button type="button" class="btn btn-sm" data-sample="You won a lottery! Pay the processing fee by UPI to claim: https://bit.ly/win-now">Prize offer</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="scan-btn" class="btn btn-red"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> Analyze</button>
+        <button type="button" id="scan-clear" class="btn"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg> Clear</button>
+      </div>
+      <div id="scan-output" class="note" role="status" hidden></div>
+    </div>
+  </section>
+
+  <section id="inspector" class="wrap section">
+    <header class="head split reveal">
+      <div><h2>Spot the scam</h2><p>Read each message and decide: safe or phishing?</p></div>
+      <div class="split-side"><span class="chip" id="lab-score" role="status">0 of 4 spotted</span><button type="button" class="btn btn-sm" id="lab-reset"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg> Start over</button></div>
+    </header>
+    <div id="message-list" class="grid reveal"></div>
+  </section>
+
+  <section id="password" class="wrap section narrow">
+    <header class="head center reveal"><h2>Password strength and generator</h2><p>Everything runs in your browser. Passwords are never sent or saved.</p></header>
+    <div class="card reveal">
+      <div class="input-row">
+        <label class="sr" for="pwd-input">Password</label>
+        <input type="password" id="pwd-input" placeholder="Type or generate a password" autocomplete="off" spellcheck="false">
+        <button type="button" id="toggle-pwd" class="btn" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg> <span>Show</span></button>
+      </div>
+      <div class="meter"><div id="strength-bar"></div></div>
+      <p id="strength-label" class="strength" role="status">Enter a password to check it</p>
+      <div class="actions">
+        <button type="button" id="gen-pwd" class="btn btn-red"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg> Generate</button>
+        <button type="button" id="copy-pwd" class="btn"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg> <span id="copy-text">Copy</span></button>
+      </div>
+      <ul class="checks">
+        <li data-check="length">At least 12 characters</li>
+        <li data-check="upper">An uppercase letter (A–Z)</li>
+        <li data-check="lower">A lowercase letter (a–z)</li>
+        <li data-check="number">A number (0–9)</li>
+        <li data-check="symbol">A symbol (!@#$%)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="checklist" class="wrap section narrow">
+    <header class="head center reveal"><h2>Safe internet habits</h2><p>Tick what you already do. Your progress is saved in this browser.</p></header>
+    <div class="card reveal">
+      <div class="progress-head"><span>Readiness score</span><strong id="check-text">0%</strong></div>
+      <div class="meter"><div id="check-bar"></div></div>
+      <div id="habit-list" class="habits"><label class="habit"><input type="checkbox" data-habit="h1"><span class="tick"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="habit-text"><strong>Turn on two-factor authentication (2FA)</strong><span>Use an authenticator app on your email and main accounts.</span></span></label><label class="habit"><input type="checkbox" data-habit="h2"><span class="tick"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="habit-text"><strong>Use unique passwords</strong><span>Stop reusing your main email password on other websites.</span></span></label><label class="habit"><input type="checkbox" data-habit="h3"><span class="tick"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="habit-text"><strong>Verify links before clicking</strong><span>Check the exact sender domain and avoid unknown shortened links.</span></span></label><label class="habit"><input type="checkbox" data-habit="h4"><span class="tick"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="habit-text"><strong>Keep devices updated</strong><span>Install system and browser security updates regularly.</span></span></label><label class="habit"><input type="checkbox" data-habit="h5"><span class="tick"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="habit-text"><strong>Avoid banking on public Wi-Fi</strong><span>Switch to mobile data before entering card details or your UPI PIN.</span></span></label><label class="habit"><input type="checkbox" data-habit="h6"><span class="tick"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span class="habit-text"><strong>Never share OTPs or PINs on calls</strong><span>Banks never ask for them. Give a delivery code only at your door, for a parcel you ordered.</span></span></label></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="wrap section narrow">
+    <header class="head center reveal"><h2>Cyber awareness quiz</h2><p>Answer all 5 questions to get your score and explanations.</p></header>
+    <form id="quiz-form" class="stack reveal"></form>
+    <div class="actions center">
+      <button type="button" id="submit-quiz" class="btn btn-red"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Submit answers</button>
+      <button type="button" id="reset-quiz" class="btn"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg> Reset quiz</button>
+    </div>
+    <div id="quiz-result" class="card result" role="status" hidden></div>
+  </section>
+
+  <section class="wrap section narrow">
+    <div class="card report reveal">
+      <h2>Lost money to an online scam?</h2>
+      <p>In India, call the cyber fraud helpline 1930 straight away and contact your bank. Then file a complaint on the national portal.</p>
+      <div class="actions center">
+        <a class="btn btn-red" href="tel:1930"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> Call 1930</a>
+        <a class="btn" href="https://cybercrime.gov.in" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg> cybercrime.gov.in</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a href="#home" class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+<defs><linearGradient id="ft-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#8b93a3"/></linearGradient><linearGradient id="ft-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b6b"/><stop offset="1" stop-color="#8f1018"/></linearGradient></defs>
+<path d="M31 5 9 13v19c0 14 9 23 22 28z" fill="url(#ft-a)"/><path d="m33 5 22 8v19c0 14-9 23-22 28z" fill="url(#ft-b)"/>
+<path d="M32 20a8 8 0 0 0-4.200 14.800L25.500 45h13l-2.300-10.200A8 8 0 0 0 32 20z" fill="#0b0b10"/></svg><span>Cyber<b>Shield</b></span></a>
+    <p>Making cybersecurity education simple, interactive and accessible.</p>
+    <a href="#home" class="btn btn-sm"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg> Back to top</a>
+  </div>
+</footer>
+</body>
+</html>
